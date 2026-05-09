@@ -1,0 +1,32 @@
+# AI Style Transfer — Python Dependencies
+# Windows CPU (Intel UHD) optimized
+# Install with: pip install -r requirements.txt
+
+# ── Core ML (CPU build — no CUDA needed) ──────
+# NOTE: torch must be installed SEPARATELY with the CPU wheel:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+torchaudio
+
+# ── Web Framework ─────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+aiofiles==23.2.1
+
+# ── Image Processing ──────────────────────────
+Pillow==10.3.0
+numpy==1.26.4
+scipy==1.13.0
+
+# ── HTTP Client (for downloading style images) ─
+requests==2.31.0
+
+# ── Async Tasks (optional, for queue) ─────────
+celery==5.3.6
+redis==5.0.4
+
+# ── Utilities ─────────────────────────────────
+python-dotenv==1.0.1
+pydantic==2.7.1

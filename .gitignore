@@ -1,0 +1,18 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Node
+frontend/node_modules/
+
+# Output images
+backend/outputs/
+
+# Model weights (optional if too large)
+*.pth
+*.tar
+
+# OS
+.DS_Store
+Thumbs.db

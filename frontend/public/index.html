@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f0f13" />
+    <meta name="description" content="AI Photo Style Transfer — Transform any photo into Ghibli, Anime, Van Gogh and 20+ artistic styles" />
+    <title>AI Style Transfer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      /* Prevent flash of unstyled content */
+      body {
+        margin: 0;
+        background: #0f0f13;
+        color: #e8e8f0;
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      }
+      /* Loading screen shown before React mounts */
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        background: #0f0f13;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        z-index: 9999;
+        transition: opacity 0.4s;
+      }
+      #loading-screen.hidden { opacity: 0; pointer-events: none; }
+      .loading-logo { font-size: 4rem; animation: pulse 1.5s ease-in-out infinite; }
+      .loading-title {
+        font-size: 1.6rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #7c6fef, #5eead4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .loading-sub { color: #888898; font-size: 0.9rem; }
+      .loading-bar-track {
+        width: 200px; height: 3px;
+        background: #2e2e3a; border-radius: 2px; overflow: hidden;
+        margin-top: 0.5rem;
+      }
+      .loading-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #7c6fef, #5eead4);
+        border-radius: 2px;
+        animation: load 1.2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+      @keyframes load {
+        0% { width: 0%; margin-left: 0; }
+        50% { width: 60%; margin-left: 20%; }
+        100% { width: 0%; margin-left: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+
+    <!-- Loading screen — hidden once React mounts -->
+    <div id="loading-screen">
+      <div class="loading-logo">🎨</div>
+      <div class="loading-title">AI Style Transfer</div>
+      <div class="loading-sub">Loading app...</div>
+      <div class="loading-bar-track">
+        <div class="loading-bar"></div>
+      </div>
+    </div>
+
+    <!-- React mounts here -->
+    <div id="root"></div>
+
+    <script>
+      // Hide loading screen once React has rendered
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var screen = document.getElementById('loading-screen');
+          if (screen) {
+            screen.classList.add('hidden');
+            setTimeout(function () { screen.remove(); }, 400);
+          }
+        }, 300);
+      });
+    </script>
+  </body>
+</html>
